@@ -93,6 +93,26 @@ footer{
  .stats{grid-template-columns:1fr}
 }
 </style>
+
+.search-box {
+  margin: 20px 0 10px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 16px;
+  background: #191a20;
+  color: white;
+  border: 1px solid #393a42;
+  border-radius: 10px;
+  outline: none;
+  font-size: 16px;
+}
+
+.search-box input:focus {
+  border-color: #a78bfa;
+}
+
 </head>
 
 <body>
@@ -117,6 +137,17 @@ footer{
 
 <section id="catalog">
  <h2 class="section-title" id="catalogTitle">Каталог інструментів</h2>
+
+<div class="search-box">
+  <input
+    type="search"
+    id="toolSearch"
+    placeholder="Знайти інструмент..."
+    autocomplete="off"
+  >
+</div>
+<p id="searchMessage" class="muted" aria-live="polite"></p>
+
  <div class="tools-grid">
 
   <a href="#textTool" class="card" style="text-decoration:none;color:inherit">
@@ -467,6 +498,26 @@ $("generateButton").addEventListener("click",()=>{
 });
 
 updateText();
+
+const searchInput = $("toolSearch");
+const toolCards = document.querySelectorAll(".tools-grid .card");
+
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.trim().toLocaleLowerCase();
+  let visible = 0;
+
+  toolCards.forEach(card => {
+    const matches = card.textContent.toLocaleLowerCase().includes(query);
+    card.style.display = matches ? "" : "none";
+    if (matches) visible++;
+  });
+
+  $("searchMessage").textContent =
+    visible === 0
+      ? (currentLanguage === "uk" ? "Нічого не знайдено." : "No tools found.")
+      : "";
+});
+
 </script>
 
 </body>
