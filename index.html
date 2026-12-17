@@ -2,191 +2,472 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TOOLBOX — прості та корисні онлайн-інструменти для щоденних завдань.">
-  <title>TOOLBOX — корисні онлайн-інструменти</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #101114;
-      color: #f4f4f5;
-      font-family: Arial, sans-serif;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px 7%;
-      border-bottom: 1px solid #292a30;
-    }
-    .logo { font-size: 25px; font-weight: 800; letter-spacing: 2px; }
-    select, textarea, button {
-      font: inherit;
-    }
-    select {
-      background: #202127;
-      color: white;
-      border: 1px solid #393a42;
-      border-radius: 8px;
-      padding: 9px 12px;
-    }
-    main {
-      width: min(900px, 88%);
-      margin: 75px auto;
-    }
-    .tag {
-      color: #a78bfa;
-      font-size: 13px;
-      letter-spacing: 2px;
-      font-weight: bold;
-    }
-    h1 { font-size: clamp(38px, 7vw, 66px); margin: 18px 0; }
-    .subtitle { color: #a1a1aa; line-height: 1.7; }
-    .tool {
-      margin-top: 45px;
-      padding: 28px;
-      background: #191a20;
-      border: 1px solid #30313a;
-      border-radius: 16px;
-    }
-    h2 { margin-top: 0; }
-    textarea {
-      width: 100%;
-      min-height: 180px;
-      resize: vertical;
-      padding: 17px;
-      background: #101114;
-      color: white;
-      border: 1px solid #393a42;
-      border-radius: 10px;
-      outline: none;
-      line-height: 1.6;
-    }
-    textarea:focus { border-color: #a78bfa; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 18px;
-    }
-    .stat {
-      background: #22232a;
-      border-radius: 10px;
-      padding: 16px;
-    }
-    .number { font-size: 27px; font-weight: bold; }
-    .stat-label { color: #a1a1aa; font-size: 13px; margin-top: 5px; }
-    footer {
-      text-align: center;
-      color: #71717a;
-      padding: 35px;
-      border-top: 1px solid #292a30;
-      margin-top: 80px;
-    }
-    @media (max-width: 550px) {
-      main { margin: 45px auto; }
-      .tool { padding: 18px; }
-      .stats { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TOOLBOX — безкоштовні онлайн-інструменти для тексту, фінансів, конвертації та творчості.">
+<title>TOOLBOX — Online Tools</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#101114;color:#f4f4f5;
+ font-family:Arial,Helvetica,sans-serif;
+}
+header{
+ position:sticky;top:0;z-index:10;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:18px 7%;background:#15161bea;
+ border-bottom:1px solid #292a30;backdrop-filter:blur(12px);
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:2px;color:white;text-decoration:none}
+.logo span{color:#a78bfa}
+select,button,input,textarea{font:inherit}
+select{
+ background:#202127;color:white;border:1px solid #393a42;
+ border-radius:8px;padding:10px;
+}
+main{width:min(1100px,88%);margin:auto}
+.hero{padding:75px 0 45px}
+.tag{color:#a78bfa;font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(38px,7vw,66px);margin:18px 0;line-height:1.08}
+.subtitle{color:#a1a1aa;line-height:1.7;max-width:650px}
+.section-title{font-size:27px;margin:48px 0 20px}
+.tools-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+}
+.card{
+ background:#191a20;border:1px solid #30313a;
+ border-radius:14px;padding:23px;transition:.2s;
+}
+.card:hover{border-color:#8b70d5;transform:translateY(-3px)}
+.card-icon{font-size:25px;margin-bottom:15px}
+.card h3{margin:0 0 10px;font-size:19px}
+.card p{color:#a1a1aa;line-height:1.5;font-size:14px}
+.tool{
+ margin-top:25px;padding:28px;background:#191a20;
+ border:1px solid #30313a;border-radius:16px;
+ scroll-margin-top:90px;
+}
+.tool h2{margin-top:0}
+textarea,input[type="number"],input[type="text"]{
+ width:100%;padding:14px;background:#101114;color:white;
+ border:1px solid #393a42;border-radius:9px;outline:none;
+}
+textarea{min-height:145px;resize:vertical;line-height:1.6}
+textarea:focus,input:focus,select:focus{border-color:#a78bfa}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin-top:17px;
+}
+.stat{background:#22232a;border-radius:10px;padding:16px}
+.number{font-size:27px;font-weight:bold}
+.stat-label{color:#a1a1aa;font-size:13px;margin-top:5px}
+.field{margin:15px 0}
+.field label{display:block;color:#c4c4cc;font-size:14px;margin-bottom:8px}
+button{
+ background:#a78bfa;color:#15121f;border:0;border-radius:9px;
+ padding:12px 18px;font-weight:bold;cursor:pointer;
+}
+button:hover{background:#bba7ff}
+.result{
+ margin-top:17px;padding:16px;background:#22232a;
+ border-radius:10px;line-height:1.7;
+}
+.muted{color:#a1a1aa}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.secondary{background:#30313a;color:white}
+footer{
+ text-align:center;color:#71717a;padding:35px;
+ border-top:1px solid #292a30;margin-top:80px;
+}
+@media(max-width:750px){
+ .tools-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+ header{padding:15px 6%}
+ main{width:90%}
+ .hero{padding:55px 0 30px}
+ .tools-grid{grid-template-columns:1fr}
+ .tool{padding:19px}
+ .stats{grid-template-columns:1fr}
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="logo">TOOLBOX.</div>
-    <select id="language" aria-label="Language">
-      <option value="uk">Українська</option>
-      <option value="en">English</option>
-    </select>
-  </header>
 
-  <main>
-    <div class="tag" id="tag">ONLINE TOOLS</div>
-    <h1 id="title">Інструменти для твоїх щоденних задач.</h1>
-    <p class="subtitle" id="subtitle">
-      Прості, швидкі та безкоштовні інструменти, які допомагають робити більше.
-    </p>
+<header>
+ <a href="#" class="logo">TOOLBOX<span>.</span></a>
+ <select id="language" aria-label="Language">
+  <option value="uk">Українська</option>
+  <option value="en">English</option>
+ </select>
+</header>
 
-    <section class="tool">
-      <h2 id="toolTitle">Лічильник слів і символів</h2>
-      <p class="subtitle" id="toolDescription">Встав або напиши текст нижче.</p>
-      <textarea id="textInput" placeholder="Почни вводити текст..."></textarea>
+<main>
 
-      <div class="stats">
-        <div class="stat">
-          <div class="number" id="words">0</div>
-          <div class="stat-label" id="wordsLabel">Слів</div>
-        </div>
-        <div class="stat">
-          <div class="number" id="characters">0</div>
-          <div class="stat-label" id="charactersLabel">Символів</div>
-        </div>
-        <div class="stat">
-          <div class="number" id="charactersNoSpaces">0</div>
-          <div class="stat-label" id="noSpacesLabel">Без пробілів</div>
-        </div>
-      </div>
-    </section>
-  </main>
+<section class="hero">
+ <div class="tag">ONLINE TOOLS</div>
+ <h1 id="heroTitle">Інструменти для твоїх щоденних задач.</h1>
+ <p class="subtitle" id="heroSubtitle">
+  Прості, швидкі та безкоштовні інструменти, які допомагають робити більше.
+ </p>
+</section>
 
-  <footer id="footer">TOOLBOX © 2026 — Корисні інструменти для кожного.</footer>
+<section id="catalog">
+ <h2 class="section-title" id="catalogTitle">Каталог інструментів</h2>
+ <div class="tools-grid">
 
-  <script>
-    const input = document.getElementById("textInput");
+  <a href="#textTool" class="card" style="text-decoration:none;color:inherit">
+   <div class="card-icon">✍️</div>
+   <h3 id="cardTextTitle">Текстові інструменти</h3>
+   <p id="cardTextDesc">Підрахунок слів і символів у тексті.</p>
+  </a>
 
-    function countText() {
-      const text = input.value;
-      const words = text.trim() ? text.trim().split(/\s+/u).length : 0;
+  <a href="#budgetTool" class="card" style="text-decoration:none;color:inherit">
+   <div class="card-icon">💰</div>
+   <h3 id="cardBudgetTitle">Фінанси</h3>
+   <p id="cardBudgetDesc">Простий калькулятор доходів і витрат.</p>
+  </a>
 
-      document.getElementById("words").textContent = words;
-      document.getElementById("characters").textContent = text.length;
-      document.getElementById("charactersNoSpaces").textContent =
-        [...text].filter(char => !/\s/u.test(char)).length;
-    }
+  <a href="#converterTool" class="card" style="text-decoration:none;color:inherit">
+   <div class="card-icon">🔄</div>
+   <h3 id="cardConverterTitle">Конвертери</h3>
+   <p id="cardConverterDesc">Перетворення одиниць вимірювання.</p>
+  </a>
 
-    input.addEventListener("input", countText);
+  <a href="#headlineTool" class="card" style="text-decoration:none;color:inherit">
+   <div class="card-icon">💡</div>
+   <h3 id="cardHeadlineTitle">Для авторів</h3>
+   <p id="cardHeadlineDesc">Ідеї заголовків для твоїх матеріалів.</p>
+  </a>
 
-    const translations = {
-      uk: {
-        tag: "ONLINE TOOLS",
-        title: "Інструменти для твоїх щоденних задач.",
-        subtitle: "Прості, швидкі та безкоштовні інструменти, які допомагають робити більше.",
-        toolTitle: "Лічильник слів і символів",
-        toolDescription: "Встав або напиши текст нижче.",
-        placeholder: "Почни вводити текст...",
-        wordsLabel: "Слів",
-        charactersLabel: "Символів",
-        noSpacesLabel: "Без пробілів",
-        footer: "TOOLBOX © 2026 — Корисні інструменти для кожного."
-      },
-      en: {
-        tag: "ONLINE TOOLS",
-        title: "Tools for your everyday tasks.",
-        subtitle: "Simple, fast and free tools that help you get more done.",
-        toolTitle: "Word and character counter",
-        toolDescription: "Paste or type your text below.",
-        placeholder: "Start typing...",
-        wordsLabel: "Words",
-        charactersLabel: "Characters",
-        noSpacesLabel: "Without spaces",
-        footer: "TOOLBOX © 2026 — Useful tools for everyone."
-      }
-    };
+ </div>
+</section>
 
-    document.getElementById("language").addEventListener("change", event => {
-      const t = translations[event.target.value];
-      document.getElementById("tag").textContent = t.tag;
-      document.getElementById("title").textContent = t.title;
-      document.getElementById("subtitle").textContent = t.subtitle;
-      document.getElementById("toolTitle").textContent = t.toolTitle;
-      document.getElementById("toolDescription").textContent = t.toolDescription;
-      input.placeholder = t.placeholder;
-      document.getElementById("wordsLabel").textContent = t.wordsLabel;
-      document.getElementById("charactersLabel").textContent = t.charactersLabel;
-      document.getElementById("noSpacesLabel").textContent = t.noSpacesLabel;
-      document.getElementById("footer").textContent = t.footer;
-    });
-  </script>
+<section class="tool" id="textTool">
+ <h2 id="textTitle">Лічильник слів і символів</h2>
+ <p class="subtitle" id="textDesc">Встав або напиши текст нижче.</p>
+ <textarea id="textInput" placeholder="Почни вводити текст..."></textarea>
+
+ <div class="stats">
+  <div class="stat">
+   <div class="number" id="words">0</div>
+   <div class="stat-label" id="wordsLabel">Слів</div>
+  </div>
+  <div class="stat">
+   <div class="number" id="characters">0</div>
+   <div class="stat-label" id="charactersLabel">Символів</div>
+  </div>
+  <div class="stat">
+   <div class="number" id="charactersNoSpaces">0</div>
+   <div class="stat-label" id="noSpacesLabel">Без пробілів</div>
+  </div>
+ </div>
+</section>
+
+<section class="tool" id="budgetTool">
+ <h2 id="budgetTitle">Калькулятор бюджету</h2>
+ <p class="subtitle" id="budgetDesc">Порахуй різницю між доходами та витратами.</p>
+
+ <div class="field">
+  <label id="incomeLabel" for="income">Доходи</label>
+  <input type="number" id="income" min="0" step="0.01" placeholder="Наприклад, 5000">
+ </div>
+
+ <div class="field">
+  <label id="expensesLabel" for="expenses">Витрати</label>
+  <input type="number" id="expenses" min="0" step="0.01" placeholder="Наприклад, 2500">
+ </div>
+
+ <button id="budgetButton">Порахувати</button>
+ <div class="result" id="budgetResult" aria-live="polite">
+  <span class="muted" id="budgetHint">Введи доходи та витрати, щоб побачити результат.</span>
+ </div>
+</section>
+
+<section class="tool" id="converterTool">
+ <h2 id="converterTitle">Конвертер одиниць</h2>
+ <p class="subtitle" id="converterDesc">Перетворюй довжину, вагу та температуру.</p>
+
+ <div class="field">
+  <label id="typeLabel" for="conversionType">Тип перетворення</label>
+  <select id="conversionType" style="width:100%">
+   <option value="km">Кілометри → милі</option>
+   <option value="miles">Милі → кілометри</option>
+   <option value="kg">Кілограми → фунти</option>
+   <option value="pounds">Фунти → кілограми</option>
+   <option value="celsius">Цельсій → Фаренгейт</option>
+   <option value="fahrenheit">Фаренгейт → Цельсій</option>
+  </select>
+ </div>
+
+ <div class="field">
+  <label id="valueLabel" for="conversionValue">Значення</label>
+  <input type="number" id="conversionValue" placeholder="Введи число">
+ </div>
+
+ <button id="convertButton">Конвертувати</button>
+ <div class="result" id="conversionResult" aria-live="polite">
+  <span class="muted" id="conversionHint">Результат з'явиться тут.</span>
+ </div>
+</section>
+
+<section class="tool" id="headlineTool">
+ <h2 id="headlineTitle">Генератор заголовків</h2>
+ <p class="subtitle" id="headlineDesc">Створи ідею заголовка для своєї публікації.</p>
+
+ <div class="field">
+  <label id="topicLabel" for="topic">Тема публікації</label>
+  <input type="text" id="topic" placeholder="Наприклад, технології">
+ </div>
+
+ <button id="generateButton">Створити заголовки</button>
+ <div class="result" id="headlineResult" aria-live="polite">
+  <span class="muted" id="headlineHint">Введи тему, щоб отримати ідеї.</span>
+ </div>
+</section>
+
+</main>
+
+<footer id="footer">
+ TOOLBOX © 2026 — Корисні інструменти для кожного.
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const translations = {
+ uk:{
+  heroTitle:"Інструменти для твоїх щоденних задач.",
+  heroSubtitle:"Прості, швидкі та безкоштовні інструменти, які допомагають робити більше.",
+  catalogTitle:"Каталог інструментів",
+  cardTextTitle:"Текстові інструменти",
+  cardTextDesc:"Підрахунок слів і символів у тексті.",
+  cardBudgetTitle:"Фінанси",
+  cardBudgetDesc:"Простий калькулятор доходів і витрат.",
+  cardConverterTitle:"Конвертери",
+  cardConverterDesc:"Перетворення одиниць вимірювання.",
+  cardHeadlineTitle:"Для авторів",
+  cardHeadlineDesc:"Ідеї заголовків для твоїх матеріалів.",
+  textTitle:"Лічильник слів і символів",
+  textDesc:"Встав або напиши текст нижче.",
+  textPlaceholder:"Почни вводити текст...",
+  wordsLabel:"Слів",
+  charactersLabel:"Символів",
+  noSpacesLabel:"Без пробілів",
+  budgetTitle:"Калькулятор бюджету",
+  budgetDesc:"Порахуй різницю між доходами та витратами.",
+  incomeLabel:"Доходи",
+  expensesLabel:"Витрати",
+  budgetButton:"Порахувати",
+  budgetHint:"Введи доходи та витрати, щоб побачити результат.",
+  balance:"Залишок",
+  deficit:"Дефіцит",
+  converterTitle:"Конвертер одиниць",
+  converterDesc:"Перетворюй довжину, вагу та температуру.",
+  typeLabel:"Тип перетворення",
+  valueLabel:"Значення",
+  convertButton:"Конвертувати",
+  conversionHint:"Результат з'явиться тут.",
+  enterNumber:"Спочатку введи число.",
+  headlineTitle:"Генератор заголовків",
+  headlineDesc:"Створи ідею заголовка для своєї публікації.",
+  topicLabel:"Тема публікації",
+  topicPlaceholder:"Наприклад, технології",
+  generateButton:"Створити заголовки",
+  headlineHint:"Введи тему, щоб отримати ідеї.",
+  enterTopic:"Спочатку введи тему.",
+  footer:"TOOLBOX © 2026 — Корисні інструменти для кожного.",
+  copy:"Копіювати",
+  copied:"Скопійовано!",
+  titles:[
+   "Що потрібно знати про {topic}",
+   "{topic}: головні факти та цікаві подробиці",
+   "Чому всі говорять про {topic}",
+   "{topic} — коротко про найважливіше",
+   "5 важливих моментів про {topic}"
+  ]
+ },
+ en:{
+  heroTitle:"Tools for your everyday tasks.",
+  heroSubtitle:"Simple, fast and free tools that help you get more done.",
+  catalogTitle:"Tools catalog",
+  cardTextTitle:"Text tools",
+  cardTextDesc:"Count words and characters in your text.",
+  cardBudgetTitle:"Finance",
+  cardBudgetDesc:"A simple income and expense calculator.",
+  cardConverterTitle:"Converters",
+  cardConverterDesc:"Convert different measurement units.",
+  cardHeadlineTitle:"For creators",
+  cardHeadlineDesc:"Headline ideas for your content.",
+  textTitle:"Word and character counter",
+  textDesc:"Paste or type your text below.",
+  textPlaceholder:"Start typing...",
+  wordsLabel:"Words",
+  charactersLabel:"Characters",
+  noSpacesLabel:"Without spaces",
+  budgetTitle:"Budget calculator",
+  budgetDesc:"Calculate the difference between income and expenses.",
+  incomeLabel:"Income",
+  expensesLabel:"Expenses",
+  budgetButton:"Calculate",
+  budgetHint:"Enter income and expenses to see the result.",
+  balance:"Remaining",
+  deficit:"Deficit",
+  converterTitle:"Unit converter",
+  converterDesc:"Convert length, weight and temperature.",
+  typeLabel:"Conversion type",
+  valueLabel:"Value",
+  convertButton:"Convert",
+  conversionHint:"Your result will appear here.",
+  enterNumber:"Please enter a number first.",
+  headlineTitle:"Headline generator",
+  headlineDesc:"Create headline ideas for your publication.",
+  topicLabel:"Publication topic",
+  topicPlaceholder:"For example, technology",
+  generateButton:"Generate headlines",
+  headlineHint:"Enter a topic to get ideas.",
+  enterTopic:"Please enter a topic first.",
+  footer:"TOOLBOX © 2026 — Useful tools for everyone.",
+  copy:"Copy",
+  copied:"Copied!",
+  titles:[
+   "What you need to know about {topic}",
+   "{topic}: key facts and interesting details",
+   "Why everyone is talking about {topic}",
+   "{topic} — the essential facts",
+   "5 important things about {topic}"
+  ]
+ }
+};
+
+let currentLanguage="uk";
+
+function updateText(){
+ const t=translations[currentLanguage];
+ document.documentElement.lang=currentLanguage;
+
+ const ids=[
+  "heroTitle","heroSubtitle","catalogTitle",
+  "cardTextTitle","cardTextDesc","cardBudgetTitle","cardBudgetDesc",
+  "cardConverterTitle","cardConverterDesc","cardHeadlineTitle","cardHeadlineDesc",
+  "textTitle","textDesc","wordsLabel","charactersLabel","noSpacesLabel",
+  "budgetTitle","budgetDesc","incomeLabel","expensesLabel","budgetButton",
+  "budgetHint","converterTitle","converterDesc","typeLabel","valueLabel",
+  "convertButton","conversionHint","headlineTitle","headlineDesc",
+  "topicLabel","generateButton","headlineHint","footer"
+ ];
+
+ ids.forEach(id=>$(id).textContent=t[id]);
+
+ $("textInput").placeholder=t.textPlaceholder;
+ $("topic").placeholder=t.topicPlaceholder;
+
+ const options=currentLanguage==="uk"
+ ?["Кілометри → милі","Милі → кілометри","Кілограми → фунти","Фунти → кілограми","Цельсій → Фаренгейт","Фаренгейт → Цельсій"]
+ :["Kilometers → miles","Miles → kilometers","Kilograms → pounds","Pounds → kilograms","Celsius → Fahrenheit","Fahrenheit → Celsius"];
+
+ [...$("conversionType").options].forEach((option,i)=>{
+  option.textContent=options[i];
+ });
+
+}
+
+$("language").addEventListener("change",e=>{
+ currentLanguage=e.target.value;
+ updateText();
+});
+
+function countText(){
+ const text=$("textInput").value;
+ const words=text.trim()?text.trim().split(/\s+/u).length:0;
+ $("words").textContent=words;
+ $("characters").textContent=text.length;
+ $("charactersNoSpaces").textContent=[...text].filter(c=>!/\s/u.test(c)).length;
+}
+$("textInput").addEventListener("input",countText);
+
+$("budgetButton").addEventListener("click",()=>{
+ const income=Number($("income").value);
+ const expenses=Number($("expenses").value);
+ const t=translations[currentLanguage];
+
+ if($("income").value===""||$("expenses").value===""||income<0||expenses<0){
+  $("budgetResult").textContent=currentLanguage==="uk"
+  ?"Введи коректні невід'ємні значення в обидва поля."
+  :"Enter valid non-negative values in both fields.";
+  return;
+ }
+
+ const difference=income-expenses;
+ const label=difference>=0?t.balance:t.deficit;
+ $("budgetResult").textContent=
+  label+": "+Math.abs(difference).toLocaleString(currentLanguage==="uk"?"uk-UA":"en-US",{maximumFractionDigits:2});
+});
+
+$("convertButton").addEventListener("click",()=>{
+ const value=$("conversionValue").value;
+ const type=$("conversionType").value;
+
+ if(value===""||!Number.isFinite(Number(value))){
+  $("conversionResult").textContent=translations[currentLanguage].enterNumber;
+  return;
+ }
+
+ const n=Number(value);
+ let result,unit;
+
+ switch(type){
+  case "km":result=n*0.621371;unit="mi";break;
+  case "miles":result=n/0.621371;unit="km";break;
+  case "kg":result=n*2.20462;unit="lb";break;
+  case "pounds":result=n/2.20462;unit="kg";break;
+  case "celsius":result=(n*9/5)+32;unit="°F";break;
+  case "fahrenheit":result=(n-32)*5/9;unit="°C";break;
+ }
+
+ $("conversionResult").textContent=
+  result.toLocaleString(currentLanguage==="uk"?"uk-UA":"en-US",{maximumFractionDigits:4})+" "+unit;
+});
+
+$("generateButton").addEventListener("click",()=>{
+ const topic=$("topic").value.trim();
+ const t=translations[currentLanguage];
+
+ if(!topic){
+  $("headlineResult").textContent=t.enterTopic;
+  return;
+ }
+
+ const safeTopic=topic.replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+
+ const headlines=t.titles.map(title=>title.replace("{topic}",safeTopic));
+
+ $("headlineResult").innerHTML=headlines.map((headline,i)=>
+  `<div style="padding:10px 0;border-bottom:1px solid #393a42">
+   ${i+1}. ${headline}
+   <button class="secondary copyHeadline" data-index="${i}" style="float:right;padding:7px 10px;font-size:12px">${t.copy}</button>
+  </div>`
+ ).join("");
+
+ document.querySelectorAll(".copyHeadline").forEach(button=>{
+  button.addEventListener("click",async()=>{
+   try{
+    await navigator.clipboard.writeText(headlines[Number(button.dataset.index)]);
+    button.textContent=t.copied;
+   }catch{
+    button.textContent=currentLanguage==="uk"?"Не вдалося":"Failed";
+   }
+  });
+ });
+});
+
+updateText();
+</script>
+
 </body>
 </html>
