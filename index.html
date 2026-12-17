@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TOOLBOX — прості та корисні онлайн-інструменти для щоденних завдань.">
+  <title>TOOLBOX — корисні онлайн-інструменти</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #101114;
+      color: #f4f4f5;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 7%;
+      border-bottom: 1px solid #292a30;
+    }
+    .logo { font-size: 25px; font-weight: 800; letter-spacing: 2px; }
+    select, textarea, button {
+      font: inherit;
+    }
+    select {
+      background: #202127;
+      color: white;
+      border: 1px solid #393a42;
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    main {
+      width: min(900px, 88%);
+      margin: 75px auto;
+    }
+    .tag {
+      color: #a78bfa;
+      font-size: 13px;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+    h1 { font-size: clamp(38px, 7vw, 66px); margin: 18px 0; }
+    .subtitle { color: #a1a1aa; line-height: 1.7; }
+    .tool {
+      margin-top: 45px;
+      padding: 28px;
+      background: #191a20;
+      border: 1px solid #30313a;
+      border-radius: 16px;
+    }
+    h2 { margin-top: 0; }
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      resize: vertical;
+      padding: 17px;
+      background: #101114;
+      color: white;
+      border: 1px solid #393a42;
+      border-radius: 10px;
+      outline: none;
+      line-height: 1.6;
+    }
+    textarea:focus { border-color: #a78bfa; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .stat {
+      background: #22232a;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .number { font-size: 27px; font-weight: bold; }
+    .stat-label { color: #a1a1aa; font-size: 13px; margin-top: 5px; }
+    footer {
+      text-align: center;
+      color: #71717a;
+      padding: 35px;
+      border-top: 1px solid #292a30;
+      margin-top: 80px;
+    }
+    @media (max-width: 550px) {
+      main { margin: 45px auto; }
+      .tool { padding: 18px; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">TOOLBOX.</div>
+    <select id="language" aria-label="Language">
+      <option value="uk">Українська</option>
+      <option value="en">English</option>
+    </select>
+  </header>
+
+  <main>
+    <div class="tag" id="tag">ONLINE TOOLS</div>
+    <h1 id="title">Інструменти для твоїх щоденних задач.</h1>
+    <p class="subtitle" id="subtitle">
+      Прості, швидкі та безкоштовні інструменти, які допомагають робити більше.
+    </p>
+
+    <section class="tool">
+      <h2 id="toolTitle">Лічильник слів і символів</h2>
+      <p class="subtitle" id="toolDescription">Встав або напиши текст нижче.</p>
+      <textarea id="textInput" placeholder="Почни вводити текст..."></textarea>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="number" id="words">0</div>
+          <div class="stat-label" id="wordsLabel">Слів</div>
+        </div>
+        <div class="stat">
+          <div class="number" id="characters">0</div>
+          <div class="stat-label" id="charactersLabel">Символів</div>
+        </div>
+        <div class="stat">
+          <div class="number" id="charactersNoSpaces">0</div>
+          <div class="stat-label" id="noSpacesLabel">Без пробілів</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">TOOLBOX © 2026 — Корисні інструменти для кожного.</footer>
+
+  <script>
+    const input = document.getElementById("textInput");
+
+    function countText() {
+      const text = input.value;
+      const words = text.trim() ? text.trim().split(/\s+/u).length : 0;
+
+      document.getElementById("words").textContent = words;
+      document.getElementById("characters").textContent = text.length;
+      document.getElementById("charactersNoSpaces").textContent =
+        [...text].filter(char => !/\s/u.test(char)).length;
+    }
+
+    input.addEventListener("input", countText);
+
+    const translations = {
+      uk: {
+        tag: "ONLINE TOOLS",
+        title: "Інструменти для твоїх щоденних задач.",
+        subtitle: "Прості, швидкі та безкоштовні інструменти, які допомагають робити більше.",
+        toolTitle: "Лічильник слів і символів",
+        toolDescription: "Встав або напиши текст нижче.",
+        placeholder: "Почни вводити текст...",
+        wordsLabel: "Слів",
+        charactersLabel: "Символів",
+        noSpacesLabel: "Без пробілів",
+        footer: "TOOLBOX © 2026 — Корисні інструменти для кожного."
+      },
+      en: {
+        tag: "ONLINE TOOLS",
+        title: "Tools for your everyday tasks.",
+        subtitle: "Simple, fast and free tools that help you get more done.",
+        toolTitle: "Word and character counter",
+        toolDescription: "Paste or type your text below.",
+        placeholder: "Start typing...",
+        wordsLabel: "Words",
+        charactersLabel: "Characters",
+        noSpacesLabel: "Without spaces",
+        footer: "TOOLBOX © 2026 — Useful tools for everyone."
+      }
+    };
+
+    document.getElementById("language").addEventListener("change", event => {
+      const t = translations[event.target.value];
+      document.getElementById("tag").textContent = t.tag;
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("toolTitle").textContent = t.toolTitle;
+      document.getElementById("toolDescription").textContent = t.toolDescription;
+      input.placeholder = t.placeholder;
+      document.getElementById("wordsLabel").textContent = t.wordsLabel;
+      document.getElementById("charactersLabel").textContent = t.charactersLabel;
+      document.getElementById("noSpacesLabel").textContent = t.noSpacesLabel;
+      document.getElementById("footer").textContent = t.footer;
+    });
+  </script>
+</body>
+</html>
